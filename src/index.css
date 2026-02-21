@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* 编辑器样式 */
+.cm-editor {
+  height: 100%;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 14px;
+}
+
+.cm-editor .cm-scroller {
+  overflow: auto;
+  padding: 24px;
+}
+
+.cm-editor .cm-content {
+  caret-color: #2563eb;
+}
+
+.dark .cm-editor .cm-cursor {
+  border-left-color: #3b82f6;
+}
+
+.cm-editor .cm-gutters {
+  background: transparent;
+  border-right: none;
+}
+
+.cm-editor .cm-lineNumbers .cm-gutterElement {
+  padding: 0 12px 0 8px;
+  color: #9ca3af;
+  min-width: 40px;
+}
+
+.dark .cm-editor .cm-lineNumbers .cm-gutterElement {
+  color: #64748b;
+}
+
+.cm-editor .cm-activeLine {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.dark .cm-editor .cm-activeLine {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.cm-editor .cm-activeLineGutter {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.dark .cm-editor .cm-activeLineGutter {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+/* 预览区 Markdown 样式 */
+.markdown-preview {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #374151;
+  word-wrap: break-word;
+}
+
+.dark .markdown-preview {
+  color: #e2e8f0;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.dark .markdown-preview h1,
+.dark .markdown-preview h2,
+.dark .markdown-preview h3,
+.dark .markdown-preview h4,
+.dark .markdown-preview h5,
+.dark .markdown-preview h6 {
+  color: #f9fafb;
+}
+
+.markdown-preview h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid #e5e7eb; }
+.markdown-preview h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid #e5e7eb; }
+.markdown-preview h3 { font-size: 1.25em; }
+
+.dark .markdown-preview h1 { border-bottom-color: #334155; }
+.dark .markdown-preview h2 { border-bottom-color: #334155; }
+
+.markdown-preview p {
+  margin-bottom: 16px;
+}
+
+.markdown-preview a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.dark .markdown-preview a {
+  color: #3b82f6;
+}
+
+.markdown-preview a:hover {
+  text-decoration: underline;
+}
+
+.markdown-preview strong {
+  font-weight: 600;
+}
+
+.markdown-preview em {
+  font-style: italic;
+}
+
+.markdown-preview blockquote {
+  margin: 16px 0;
+  padding: 0 16px;
+  border-left: 4px solid #e5e7eb;
+  color: #6b7280;
+}
+
+.dark .markdown-preview blockquote {
+  border-left-color: #334155;
+  color: #9ca3af;
+}
+
+.markdown-preview code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.875em;
+  background: #f3f4f6;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+}
+
+.dark .markdown-preview code {
+  background: #334155;
+}
+
+.markdown-preview pre {
+  margin: 16px 0;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+}
+
+.dark .markdown-preview pre {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.markdown-preview pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.875em;
+  color: inherit;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+  margin: 16px 0;
+  padding-left: 2em;
+}
+
+.markdown-preview li {
+  margin: 4px 0;
+}
+
+.markdown-preview li input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.markdown-preview table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+}
+
+.dark .markdown-preview table {
+  border-color: #334155;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.dark .markdown-preview th,
+.dark .markdown-preview td {
+  border-color: #334155;
+}
+
+.markdown-preview th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.dark .markdown-preview th {
+  background: #1e293b;
+}
+
+.markdown-preview hr {
+  margin: 24px 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.dark .markdown-preview hr {
+  border-top-color: #334155;
+}
+
+.markdown-preview img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 分割条 */
+.resize-handle {
+  width: 6px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.resize-handle:hover,
+.resize-handle.dragging {
+  background: #2563eb;
+}
+
+.dark .resize-handle:hover,
+.dark .resize-handle.dragging {
+  background: #3b82f6;
+}
+
+/* 代码高亮主题 */
+.hljs {
+  background: transparent !important;
+}
+
+/* 专注模式过渡动画 */
+.focus-mode-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+/* 按钮动画 */
+.toolbar-btn {
+  transition: all 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  transform: translateY(-1px);
+}
+
+.toolbar-btn:active {
+  transform: translateY(0);
+}
+
+/* 移动端标签页动画 */
+.tab-indicator {
+  transition: transform 0.2s ease, width 0.2s ease;
+}
+
+/* 弹窗动画 */
+.modal-overlay {
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .markdown-preview {
+    padding: 0;
+  }
+
+  .markdown-preview pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+}
